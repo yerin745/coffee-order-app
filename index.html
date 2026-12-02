@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 커피 주문</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="bean">☕</span><div><strong>오늘의 커피</strong><small>COFFEE ORDER</small></div></div>
+    <nav><button class="nav-btn active" data-view="customer">커피 주문</button><button class="nav-btn" data-view="admin">관리자</button></nav>
+  </header>
+
+  <main>
+    <section id="customerView" class="view">
+      <div class="hero"><p class="eyebrow">FRESHLY BREWED, JUST FOR YOU</p><h1>오늘은 어떤 커피가<br><em>마시고 싶으세요?</em></h1><p>마음에 드는 커피를 골라 장바구니에 담아 보세요.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">OUR MENU</p><h2>커피 메뉴</h2></div><span class="muted">매일 신선하게 준비합니다</span></div>
+      <div id="menuGrid" class="menu-grid"></div>
+      <section class="cart-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR ORDER</p><h2>장바구니</h2></div><span id="cartCount" class="count">0개</span></div>
+        <div id="cartItems" class="cart-items"><p class="empty">아직 담긴 메뉴가 없어요.</p></div>
+        <div class="order-form">
+          <label>주문자 이름<input id="customerName" type="text" placeholder="이름을 입력해 주세요"></label>
+          <label>수령 방법<select id="orderType"><option value="매장">매장에서 먹기</option><option value="포장">포장하기</option></select></label>
+        </div>
+        <div class="total-row"><span>총 주문 금액</span><strong id="cartTotal">0원</strong></div>
+        <button id="submitOrder" class="primary wide">주문하기</button>
+        <p class="notice">※ 이 체험용 앱은 실제 결제나 온라인 서버 저장을 하지 않습니다.</p>
+      </section>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="hero admin-hero"><p class="eyebrow">STORE MANAGEMENT</p><h1>관리자 <em>페이지</em></h1><p>접수된 주문을 확인하고 제조 상태와 재고를 관리할 수 있어요.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">ORDERS</p><h2>주문 관리</h2></div><button id="clearOrders" class="outline">주문 내역 초기화</button></div>
+      <div id="ordersList" class="orders-list"></div>
+      <div class="section-heading stock-heading"><div><p class="eyebrow">INVENTORY</p><h2>재고 관리</h2></div></div>
+      <div id="stockList" class="stock-list"></div>
+      <p class="notice">주문 및 재고 정보는 현재 브라우저에만 저장됩니다. 다른 기기와 공유되지 않습니다.</p>
+    </section>
+  </main>
+  <footer>☕ 오늘의 커피 <span>작은 여유를 주문하세요.</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
